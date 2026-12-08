@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Aadhaar Card Front & Back Sheet Maker Online | Print A4 PDF</title>
+<meta name="description" content="Free Aadhaar card front and back sheet maker. Upload both sides, crop, resize, enhance and arrange Aadhaar images on A4 or custom paper, then print or save as PDF. Images stay in your browser.">
+<meta name="robots" content="index,follow">
+<meta name="googlebot" content="index,follow">
+<link rel="canonical" href="https://YOUR-DOMAIN.example/aadhaar-sheet-maker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Aadhaar Card Front & Back Sheet Maker Online">
+<meta property="og:description" content="Arrange, crop and resize Aadhaar front and back images, then print or save as PDF. Private browser-based processing.">
+<meta property="og:url" content="https://YOUR-DOMAIN.example/aadhaar-sheet-maker/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aadhaar Front & Back Sheet Maker">
+<meta name="twitter:description" content="Crop, arrange and print Aadhaar front and back images locally in your browser.">
+<style>
+:root {
+  --page-bg:#f4f6f8; --surface:#fff; --text:#202833; --muted:#647184;
+  --border:#d7dee7; --accent:#245fc7; --accent-hover:#194da8;
+  --soft:#eaf1ff; --warning:#fff8e7; --warning-border:#e8c76c;
+  --radius:9px; --space:12px;
+}
+* { box-sizing:border-box; }
+body { margin:0; padding:18px; background:var(--page-bg); color:var(--text); font:14px/1.45 Arial,sans-serif; }
+h1 { margin:0 0 6px; font-size:23px; } h2 { margin:0 0 10px; font-size:17px; }
+p { margin:7px 0 12px; } .muted,.small { color:var(--muted); } .small { font-size:12px; }
+.panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin:12px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:var(--space); }
+.field { min-width:0; } label { display:block; margin:4px 0; font-weight:600; }
+input,select,button { max-width:100%; font:inherit; border:1px solid var(--border); border-radius:6px; padding:7px 9px; background:white; color:var(--text); }
+input[type=number],select { width:100%; } input[type=file] { width:100%; padding:6px; }
+input[type=range] { width:100%; padding:0; accent-color:var(--accent); }
+input[type=radio],input[type=checkbox] { width:auto; }
+input:disabled { background:#f0f2f5; color:var(--muted); cursor:not-allowed; }
+.inline { display:flex; align-items:center; gap:8px; }
+button { cursor:pointer; background:var(--accent); color:white; border-color:var(--accent); font-weight:600; padding:9px 14px; }
+button:hover { background:var(--accent-hover); } button.secondary { background:white; color:var(--text); border-color:var(--border); }
+button.secondary:hover { background:var(--soft); }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.notice { padding:10px 12px; background:var(--warning); border:1px solid var(--warning-border); border-radius:7px; }
+#sheetWrap { display:flex; justify-content:center; align-items:flex-start; width:100%; overflow:auto; padding:8px; }
+#sheet { display:flex; flex:0 0 auto; align-items:center; justify-content:center; overflow:hidden; background:white; border:1px solid #aeb7c2; box-shadow:0 2px 12px #1c2b3a1c; }
+#photos { display:flex; align-items:center; justify-content:center; }
+.photo { display:block; flex:0 0 auto; object-fit:contain; max-width:none; max-height:none; transform-origin:center center; }
+.preview-heading { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.crop-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+@media(max-width:600px) { body{padding:10px} .panel{padding:10px} .crop-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media print {
+ body{margin:0;padding:0;background:white} .no-print{display:none!important}
+ #sheetWrap{display:block;padding:0;overflow:visible} #sheet{border:0;box-shadow:none;margin:0}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Aadhaar Card Front & Back Sheet Maker",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "description": "Free browser-based tool to crop, resize, arrange, enhance and print Aadhaar card front and back images or save them as PDF.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+}
+</script>
+</head>
+<body>
+<header class="no-print">
+<h1>Aadhaar Card Front & Back Sheet Maker</h1>
+<p class="muted">Free online tool to arrange, crop, resize and enhance both sides of your Aadhaar card, then print or save the sheet as PDF. Your images are processed locally in your browser.</p>
+</header>
+
+<section class="panel no-print">
+<h2>1. Select pictures</h2>
+<div class="grid">
+ <div><label for="frontFile">Front picture</label><input id="frontFile" type="file" accept="image/*"></div>
+ <div><label for="backFile">Back picture</label><input id="backFile" type="file" accept="image/*"></div>
+</div>
+<p class="small">After selecting an image, its crop and enhancement controls become available below.</p>
+</section>
+
+<section class="panel no-print">
+<h2>2. Sheet setup</h2>
+<div class="grid">
+ <div><label for="preset">Paper size</label><select id="preset">
+  <option value="210,297">A4 — 210 × 297 mm</option><option value="297,420">A3 — 297 × 420 mm</option>
+  <option value="148,210">A5 — 148 × 210 mm</option><option value="182,257">B5 — 182 × 257 mm</option>
+  <option value="216,279">Letter — 8.5 × 11 in</option><option value="216,356">Legal — 8.5 × 14 in</option>
+  <option value="279,432">Tabloid — 11 × 17 in</option><option value="184,267">Executive — 7.25 × 10.5 in</option>
+  <option value="custom">Custom</option></select></div>
+ <div><label for="pageW">Page width (mm)</label><input id="pageW" type="number" min="20" max="1000" value="210"></div>
+ <div><label for="pageH">Page height (mm)</label><input id="pageH" type="number" min="20" max="1000" value="297"></div>
+ <div><label for="direction">Arrangement</label><select id="direction">
+  <option value="column">Vertically aligned</option><option value="column-reverse">Vertically aligned (reversed)</option>
+  <option value="row">Horizontally aligned</option></select></div>
+</div>
+<p class="notice"><b>Important:</b> Some values are set up automatically as sensible defaults. Do not change them unless you know what you are doing.</p>
+</section>
+
+<section class="panel no-print">
+<h2>3. Picture editing</h2>
+<p class="muted">Pictures are placed freely on the sheet, not inside fixed-size photo boxes. Increase their scale to make them larger across the page.</p>
+<div class="grid">
+ <div class="field">
+  <h2>Front picture</h2>
+  <label for="frontScale">Picture scale: <span id="frontScaleValue">100%</span></label>
+  <input id="frontScale" type="range" min="20" max="300" value="100">
+  <div role="group" aria-label="Front picture sizing method">
+   <label class="inline"><input type="radio" name="frontSizing" value="scale" checked> Scale slider</label>
+   <label class="inline"><input type="radio" name="frontSizing" value="custom"> Custom dimensions</label>
+  </div>
+  <div class="grid">
+   <div><label for="frontW">Width (mm)</label><input id="frontW" type="number" min="1" max="1000" value="86" disabled></div>
+   <div><label for="frontH">Height (mm)</label><input id="frontH" type="number" min="1" max="1000" value="54" disabled></div>
+  </div>
+  <label class="inline"><input id="frontLock" type="checkbox" checked> Lock proportions</label>
+  <label for="frontRotate">Rotation</label><select id="frontRotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+  <button type="button" class="secondary" id="frontReset">Reset front picture</button>
+ </div>
+ <div class="field">
+  <h2>Back picture</h2>
+  <label for="backScale">Picture scale: <span id="backScaleValue">100%</span></label>
+  <input id="backScale" type="range" min="20" max="300" value="100">
+  <div role="group" aria-label="Back picture sizing method">
+   <label class="inline"><input type="radio" name="backSizing" value="scale" checked> Scale slider</label>
+   <label class="inline"><input type="radio" name="backSizing" value="custom"> Custom dimensions</label>
+  </div>
+  <div class="grid">
+   <div><label for="backW">Width (mm)</label><input id="backW" type="number" min="1" max="1000" value="86" disabled></div>
+   <div><label for="backH">Height (mm)</label><input id="backH" type="number" min="1" max="1000" value="54" disabled></div>
+  </div>
+  <label class="inline"><input id="backLock" type="checkbox" checked> Lock proportions</label>
+  <label for="backRotate">Rotation</label><select id="backRotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+  <button type="button" class="secondary" id="backReset">Reset back picture</button>
+ </div>
+</div>
+<div class="grid" style="margin-top:14px">
+ <div class="field">
+  <h2>Front image crop</h2>
+  <div class="crop-grid">
+   <div><label for="frontCropX">Left (%)</label><input id="frontCropX" type="number" min="0" max="99" value="0"></div>
+   <div><label for="frontCropY">Top (%)</label><input id="frontCropY" type="number" min="0" max="99" value="0"></div>
+   <div><label for="frontCropW">Width (%)</label><input id="frontCropW" type="number" min="1" max="100" value="100"></div>
+   <div><label for="frontCropH">Height (%)</label><input id="frontCropH" type="number" min="1" max="100" value="100"></div>
+  </div>
+  <button type="button" class="secondary" id="frontCrop">Apply crop</button>
+  <button type="button" class="secondary" id="frontCropReset">Reset crop</button>
+  <p class="small">Set the crop rectangle as percentages of the original image.</p>
+ </div>
+ <div class="field">
+  <h2>Back image crop</h2>
+  <div class="crop-grid">
+   <div><label for="backCropX">Left (%)</label><input id="backCropX" type="number" min="0" max="99" value="0"></div>
+   <div><label for="backCropY">Top (%)</label><input id="backCropY" type="number" min="0" max="99" value="0"></div>
+   <div><label for="backCropW">Width (%)</label><input id="backCropW" type="number" min="1" max="100" value="100"></div>
+   <div><label for="backCropH">Height (%)</label><input id="backCropH" type="number" min="1" max="100" value="100"></div>
+  </div>
+  <button type="button" class="secondary" id="backCrop">Apply crop</button>
+  <button type="button" class="secondary" id="backCropReset">Reset crop</button>
+  <p class="small">Set the crop rectangle as percentages of the original image.</p>
+ </div>
+</div>
+<div class="grid" style="margin-top:14px">
+ <div class="field">
+  <h2>Front image enhancement</h2>
+  <label for="frontBrightness">Brightness: <span id="frontBrightnessValue">100%</span></label><input id="frontBrightness" type="range" min="50" max="150" value="100">
+  <label for="frontContrast">Contrast: <span id="frontContrastValue">100%</span></label><input id="frontContrast" type="range" min="50" max="150" value="100">
+  <label for="frontSharpness">Sharpness: <span id="frontSharpnessValue">0</span></label><input id="frontSharpness" type="range" min="0" max="100" value="0">
+ </div>
+ <div class="field">
+  <h2>Back image enhancement</h2>
+  <label for="backBrightness">Brightness: <span id="backBrightnessValue">100%</span></label><input id="backBrightness" type="range" min="50" max="150" value="100">
+  <label for="backContrast">Contrast: <span id="backContrastValue">100%</span></label><input id="backContrast" type="range" min="50" max="150" value="100">
+  <label for="backSharpness">Sharpness: <span id="backSharpnessValue">0</span></label><input id="backSharpness" type="range" min="0" max="100" value="0">
+ </div>
+</div>
+<p class="small">Crop and enhancement are applied locally in your browser. Sharpness is a basic image sharpening filter; strong adjustments may introduce artefacts. Keep document text and security details natural and readable.</p>
+</section>
+
+<section class="panel">
+<div class="preview-heading"><h2>Live preview</h2><span class="small">Automatically scaled to fit the screen</span></div>
+<div class="grid no-print" style="margin-bottom:12px">
+ <div><label for="margin">Page margin (mm)</label><input id="margin" type="number" min="0" max="100" value="10"></div>
+ <div><label for="gap">Gap between pictures (mm)</label><input id="gap" type="number" min="0" max="100" value="5"></div>
+</div>
+<div id="sheetWrap"><div id="sheet"><div id="photos"><img id="frontPreview" class="photo" alt="Front picture preview"><img id="backPreview" class="photo" alt="Back picture preview"></div></div></div>
+<p id="status" class="small" role="status">Choose a front and back picture to begin.</p>
+</section>
+
+<section class="panel no-print">
+<div class="actions"><button id="print" type="button">Print / Save as PDF</button><button id="clear" type="button" class="secondary">Clear images</button></div>
+<p class="small"><b>Privacy:</b> Images are processed locally in this browser. Nothing is uploaded or sent to a server or database. Refreshing or closing the page clears the selected images.</p>
+<p class="small">For accurate output, choose the same paper size in the print dialog and use 100% / Actual size where available.</p>
+<p class="small">Created by <a href="https://github.com/flashbeacon" target="_blank" rel="noopener noreferrer">GitHub.com/flashbeacon</a></p>
+</section>
+
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const names = ['front','back'];
+ const sides = {};
+ let current = {};
+ for (const name of names) {
+  sides[name] = {
+   input:$(name+'File'), img:$(name+'Preview'), source:null, url:null,
+   w:86, h:54, baseW:86, baseH:54, crop:{x:0,y:0,w:100,h:100}
+  };
+ }
+ const sheet=$('sheet'), photos=$('photos'), status=$('status');
+ const num=(id,fallback)=>{const n=Number($(id).value);return Number.isFinite(n)?n:fallback;};
+
+ function imageFromCanvas(canvas) {
+  return new Promise(resolve => canvas.toBlob(blob => {
+   if (!blob) { resolve(canvas.toDataURL('image/png')); return; }
+   resolve(URL.createObjectURL(blob));
+  },'image/png'));
+ }
+
+ async function renderEdited(name) {
+  const s=sides[name]; if(!s.source) return;
+  const sw=s.source.naturalWidth, sh=s.source.naturalHeight;
+  const c=s.crop;
+  const sx=Math.round(sw*c.x/100), sy=Math.round(sh*c.y/100);
+  const cw=Math.max(1,Math.min(sw-sx,Math.round(sw*c.w/100)));
+  const ch=Math.max(1,Math.min(sh-sy,Math.round(sh*c.h/100)));
+  const canvas=document.createElement('canvas'); canvas.width=cw; canvas.height=ch;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  const brightness=num(name+'Brightness',100), contrast=num(name+'Contrast',100);
+  ctx.filter=`brightness(${brightness}%) contrast(${contrast}%)`;
+  ctx.drawImage(s.source,sx,sy,cw,ch,0,0,cw,ch);
+  ctx.filter='none';
+  const sharp=num(name+'Sharpness',0)/100;
+  if(sharp>0) {
+   const image=ctx.getImageData(0,0,cw,ch), src=image.data, out=new Uint8ClampedArray(src);
+   const amount=sharp*0.8;
+   for(let y=1;y<ch-1;y++) for(let x=1;x<cw-1;x++) {
+    const i=(y*cw+x)*4, up=i-cw*4, down=i+cw*4, left=i-4, right=i+4;
+    for(let k=0;k<3;k++) out[i+k]=Math.max(0,Math.min(255,src[i+k]*(1+4*amount)-amount*(src[up+k]+src[down+k]+src[left+k]+src[right+k])));
+   }
+   image.data.set(out); ctx.putImageData(image,0,0);
+  }
+  const newUrl=await imageFromCanvas(canvas);
+  if(s.url) URL.revokeObjectURL(s.url);
+  s.url=newUrl; s.img.onload=()=>update(); s.img.src=newUrl;
+  update();
+ }
+
+ function loadFile(name) {
+  const s=sides[name],file=s.input.files&&s.input.files[0]; if(!file)return;
+  if(!file.type.startsWith('image/')) {status.textContent='Please select a valid image file.';s.input.value='';return;}
+  const temp=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{
+   if(s.url)URL.revokeObjectURL(s.url);
+   s.source=im;s.crop={x:0,y:0,w:100,h:100};
+   for(const key of ['X','Y','W','H']) $(name+'Crop'+key).value=({X:0,Y:0,W:100,H:100})[key];
+   s.baseW=86;s.baseH=86*im.naturalHeight/im.naturalWidth;s.w=s.baseW;s.h=s.baseH;
+   $(name+'Scale').value=100;$(name+'ScaleValue').textContent='100%';
+   $(name+'W').value=s.w.toFixed(1);$(name+'H').value=s.h.toFixed(1);
+   names.forEach(n=>{if(n===name){$(n+'Brightness').value=100;$(n+'Contrast').value=100;$(n+'Sharpness').value=0;updateEnhancementLabels(n);}});
+   s.url=temp; s.img.src=temp; s.img.onload=()=>update();
+   renderEdited(name);
+  };
+  im.onerror=()=>{URL.revokeObjectURL(temp);status.textContent='Could not read this image.';};
+  im.src=temp;
+ }
+
+ function updateEnhancementLabels(name) {
+  for(const key of ['Brightness','Contrast','Sharpness']) $(name+key+'Value').textContent=$(name+key).value+(key==='Sharpness'?'':'%');
+ }
+
+ function syncDimensions(name,changed) {
+  const s=sides[name],lock=$(name+'Lock').checked;
+  let w=Math.max(1,num(name+'W',s.w)),h=Math.max(1,num(name+'H',s.h));
+  if(changed==='scale') {
+   const factor=num(name+'Scale',100)/100;w=s.baseW*factor;h=s.baseH*factor;
+   $(name+'W').value=w.toFixed(1);$(name+'H').value=h.toFixed(1);
+   $(name+'ScaleValue').textContent=Math.round(factor*100)+'%';
+  } else {
+   if(lock&&s.img.naturalWidth) {
+    const ratio=s.img.naturalWidth/s.img.naturalHeight;
+    if(changed==='w')h=w/ratio;else w=h*ratio;
+    $(name+'W').value=w.toFixed(1);$(name+'H').value=h.toFixed(1);
+   }
+   const pct=Math.round(w/s.baseW*100);
+   $(name+'Scale').value=Math.max(20,Math.min(300,pct));
+   $(name+'ScaleValue').textContent=pct+'%';
+  }
+  s.w=w;s.h=h;
+ }
+
+ function update() {
+  const preset=$('preset').value;
+  if(preset!=='custom'){const [w,h]=preset.split(',').map(Number);$('pageW').value=w;$('pageH').value=h;}
+  const pageW=Math.max(20,num('pageW',210)),pageH=Math.max(20,num('pageH',297));
+  const margin=Math.max(0,num('margin',10)),gap=Math.max(0,num('gap',5)),direction=$('direction').value;
+  current={pageW,pageH,margin,gap,direction};
+  const aw=Math.max(160,Math.min(window.innerWidth-56,900)),ah=Math.max(180,Math.min(window.innerHeight*.62,650));
+  const scale=Math.min(aw/pageW,ah/pageH);
+  sheet.style.width=pageW*scale+'px';sheet.style.height=pageH*scale+'px';sheet.style.padding=margin*scale+'px';
+  photos.style.flexDirection=direction;photos.style.gap=gap*scale+'px';
+  for(const name of names){
+   const s=sides[name];
+   s.img.style.width=s.w*scale+'px';s.img.style.height=s.h*scale+'px';
+   s.img.style.transform='rotate('+$(name+'Rotate').value+'deg)';
+  }
+  const front=sides.front,back=sides.back;
+  const totalW=direction==='row'?front.w+back.w+gap:Math.max(front.w,back.w);
+  const totalH=direction.startsWith('column')?front.h+back.h+gap:Math.max(front.h,back.h);
+  const fits=totalW<=pageW-2*margin&&totalH<=pageH-2*margin;
+  const loaded=front.source&&back.source;
+  status.textContent=(loaded?'Both pictures loaded. ':'Select both pictures. ')+(fits?'Pictures fit within the printable area.':'Warning: pictures exceed the printable area; reduce their scale or adjust page settings.');
+  setPrintRules();
+ }
+
+ function setPrintRules(){
+  const {pageW,pageH,margin,gap,direction}=current;
+  let css=$('printRules');if(!css){css=document.createElement('style');css.id='printRules';document.head.appendChild(css);}
+  let rules=`@page{size:${pageW}mm ${pageH}mm;margin:0}@media print{
+   #sheet{width:${pageW}mm!important;height:${pageH}mm!important;padding:${margin}mm!important}
+   #photos{flex-direction:${direction};gap:${gap}mm!important}}`;
+  for(const name of names){const s=sides[name];rules+=`@media print{#${name}Preview{width:${s.w}mm!important;height:${s.h}mm!important;transform:rotate(${$(name+'Rotate').value}deg)}}`;}
+  css.textContent=rules;
+ }
+
+ async function applyCrop(name) {
+  const s=sides[name];if(!s.source){status.textContent='Upload the '+name+' picture before cropping.';return;}
+  const x=Math.max(0,Math.min(99,num(name+'CropX',0))),y=Math.max(0,Math.min(99,num(name+'CropY',0)));
+  const w=Math.max(1,Math.min(100-x,num(name+'CropW',100))),h=Math.max(1,Math.min(100-y,num(name+'CropH',100)));
+  s.crop={x,y,w,h};
+  const oldRatio=s.w/s.h;
+  await renderEdited(name);
+  // Reset baseline to the cropped image's natural ratio while retaining approximate displayed width.
+  const croppedW=s.source.naturalWidth*w/100,croppedH=s.source.naturalHeight*h/100;
+  s.baseW=86;s.baseH=86*croppedH/croppedW;s.w=s.baseW;s.h=s.baseH;
+  $(name+'Scale').value=100;$(name+'ScaleValue').textContent='100%';
+  $(name+'W').value=s.w.toFixed(1);$(name+'H').value=s.h.toFixed(1);
+  update();
+ }
+
+ for(const name of names){
+  const s=sides[name];
+  s.input.addEventListener('change',()=>loadFile(name));
+  document.querySelectorAll('input[name="'+name+'Sizing"]').forEach(r=>{
+   r.addEventListener('change',()=>{
+    const custom=document.querySelector('input[name="'+name+'Sizing"]:checked').value==='custom';
+    $(name+'W').disabled=!custom;$(name+'H').disabled=!custom;$(name+'Scale').disabled=custom;update();
+   });
+  });
+  $(name+'Scale').addEventListener('input',()=>{syncDimensions(name,'scale');update();});
+  $(name+'W').addEventListener('input',()=>{syncDimensions(name,'w');update();});
+  $(name+'H').addEventListener('input',()=>{syncDimensions(name,'h');update();});
+  $(name+'Lock').addEventListener('change',()=>{});
+  $(name+'Rotate').addEventListener('change',update);
+  $(name+'Reset').addEventListener('click',()=>{
+   s.w=s.baseW;s.h=s.baseH;$(name+'W').value=s.w.toFixed(1);$(name+'H').value=s.h.toFixed(1);
+   $(name+'Scale').value=100;$(name+'ScaleValue').textContent='100%';
+   document.querySelector('input[name="'+name+'Sizing"][value="scale"]').checked=true;
+   $(name+'Scale').disabled=false;$(name+'W').disabled=true;$(name+'H').disabled=true;$(name+'Rotate').value=0;update();
+  });
+  $(name+'Crop').addEventListener('click',()=>applyCrop(name));
+  $(name+'CropReset').addEventListener('click',()=>{
+   if(!s.source)return;
+   s.crop={x:0,y:0,w:100,h:100};for(const [k,v] of Object.entries({X:0,Y:0,W:100,H:100}))$(name+'Crop'+k).value=v;
+   applyCrop(name);
+  });
+  for(const key of ['Brightness','Contrast','Sharpness']){
+   $(name+key).addEventListener('input',()=>{updateEnhancementLabels(name);renderEdited(name);});
+  }
+  updateEnhancementLabels(name);
+ }
+ $('preset').addEventListener('change',update);
+ ['pageW','pageH','margin','gap','direction'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='pageW'||id==='pageH')$('preset').value='custom';update();}));
+ window.addEventListener('resize',update);
+ $('print').addEventListener('click',()=>{
+  update();if(!sides.front.source||!sides.back.source){status.textContent='Please select both front and back pictures before printing.';return;}
+  window.print();
+ });
+ $('clear').addEventListener('click',()=>{
+  for(const name of names){const s=sides[name];if(s.url)URL.revokeObjectURL(s.url);s.url=null;s.source=null;s.input.value='';s.img.removeAttribute('src');s.w=s.h=86;s.baseW=s.baseH=86;}
+  status.textContent='Images cleared from this page.';update();
+ });
+ update();
+})();
+</script>
+</body>
+</html>
